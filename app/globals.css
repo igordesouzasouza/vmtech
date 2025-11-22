@@ -1,26 +1,63 @@
-@import "tailwindcss";
+  @import url('https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@400;500;600;700;800;900&display=swap');
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  @import "tailwindcss";
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  html, body {
+    font-family: 'Stack Sans Headline', sans-serif !important;
+  }
 
-@media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #12192A;
     --foreground: #ededed;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+  @theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: "Stack Sans Headline", sans-serif !important;
+  }
+
+  /* Efeito líquido para CTAs - do fim ao início */
+  .liquid-button {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    font-family: "Stack Sans Headline", sans-serif !important;
+    height: 56px;
+  }
+
+  .liquid-button::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(-50%);
+    transition: width 0.6s ease, height 0.6s ease;
+  }
+
+  .liquid-button:hover::before {
+    width: 300px;
+    height: 300px;
+    bottom: -150px;
+  }
+
+  .liquid-button:hover {
+    transform: scale(1.02);
+  }
+
+  .liquid-button span,
+  .liquid-button {
+    position: relative;
+    z-index: 1;
+  }
